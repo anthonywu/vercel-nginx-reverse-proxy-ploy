@@ -1,0 +1,8 @@
+FROM nginx:stable-alpine
+
+# Replace the default site with our reverse proxy config
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+
+# nginx:alpine's base CMD already runs `nginx -g "daemon off;"`
